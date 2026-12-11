@@ -1,0 +1,20 @@
+name: RankShops
+main: net.flaronmc.rankshops.RankShops
+version: ${project.version}
+api-version: '1.20'
+softdepend: [Essentials, LuckPerms]
+commands:
+  plusshop:
+    description: Open the Plus shop
+  premiumshop:
+    description: Open the Premium shop
+  rankshop:
+    description: Open any rank shop, or reload the config
+    usage: /rankshop <shop|reload>
+permissions:
+  rankshop.plus:
+    default: false
+  rankshop.premium:
+    default: false
+  rankshop.admin:
+    default: op
