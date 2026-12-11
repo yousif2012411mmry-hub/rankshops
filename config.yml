@@ -1,0 +1,258 @@
+# ============================================================
+#  RankShops - Plus Shop + Premium Shop
+#  عدّل هذا الملف، وبعدها اكتب داخل اللعبة:  /rankshop reload
+# ============================================================
+#
+# كل شوب (plus / premium) فيه:
+#   - كل أقسام الشوب العادي (regular-items) بخصم  discount-percent
+#   - قسم خاص بالرتبة  (exclusive)  بالأغراض الجديدة
+#
+# حقول الغرض (items):
+#   material : اسم الغرض بالإنجليزي (مثل DIAMOND_SWORD)
+#   price    : سعر الشراء للكمية المكتوبة (amount). لو ما كتبته الغرض ما ينشرى
+#   sell     : سعر بيع القطعة الواحدة. لو ما كتبته الغرض ما ينباع
+#   amount   : الكمية (الافتراضي 1)
+#   name     : اسم مخصص (يدعم ألوان &a &b ...)
+#   lore     : قائمة أسطر وصف
+#   enchants : سحر، مثل {SHARPNESS: 5, MENDING: 1}
+#   slot     : رقم الخانة (0 - 53). إذا ما كتبته يتوزع تلقائي
+#   spawner  : نوع المخلوق لو الغرض سبونر (مثل PIG, COW, ZOMBIE)
+#   commands : أوامر تتنفذ من الكونسول بعد الشراء، {player} = اسم اللاعب
+#   give-item: false = ما يعطي الغرض، بس ينفذ الأوامر (مفيد للمفاتيح)
+#
+# إعدادات الشوب:
+#   discount-percent  : خصم الشراء على أغراض الشوب العادي (20 = أرخص 20%)
+#   sell-bonus-percent: زيادة سعر البيع للرتبة (0 = نفس السعر العادي)
+#   include-regular   : true = يضيف أقسام الشوب العادي
+#   exclusive         : القسم الخاص بالرتبة (quantity-gui: false = شراء مباشر بكليك)
+#
+# الصلاحيات (للـ LuckPerms):
+#   rankshop.plus     = Plus Shop
+#   rankshop.premium  = Premium Shop
+#   rankshop.admin    = أمر reload
+#
+# إضافة شوب جديد: انسخ قسم plus وغيّر اسمه (مثل vip)  ويفتح بالأمر /rankshop vip
+
+settings:
+  currency-symbol: "$"
+  # true = اللاعب بدون الرتبة يشوف الشوب بس ما يقدر يشتري
+  view-without-permission: true
+
+messages:
+  no-permission: "&cYou need the required rank to use this shop."
+  unknown-shop: "&cUnknown shop."
+  not-enough-money: "&cNot enough money. You need &f{symbol}{price}"
+  economy-error: "&cEconomy error (EssentialsX is required)."
+  cant-buy: "&cThis item can't be bought."
+  cant-sell: "&cThis item can't be sold."
+  dont-have: "&cYou don't have {item}."
+  bought: "&aBought &f{amount}x {item} &afor &f{symbol}{price}"
+  sold: "&aSold &f{amount}x {item} &afor &f{symbol}{price}"
+  reloaded: "&aRankShops config reloaded."
+  back-button: "&cClose"
+  back-to-menu: "&cBack"
+  menu-exclusive: "&dExclusive items for this rank"
+  menu-discount: "&7Prices: &a-{percent}%"
+  menu-click: "&eClick to open"
+  lore-amount: "&7Amount: &f{amount}"
+  lore-buy: "&aBuy: &f{symbol}{price}"
+  lore-buy-discount: "&aBuy: &f{symbol}{price} &8(was {symbol}{old}, -{percent}%)"
+  lore-cant-buy: "&8Can't buy"
+  lore-sell: "&cSell: &f{symbol}{sell} each &7(Right Click)"
+  lore-click-gui: "&eLeft click to choose quantity"
+  lore-click-buy: "&eClick to buy"
+  lore-locked: "&cLocked - you need the rank"
+  title-buying: "Buying"
+  title-selling: "Selling"
+  qty-cancel: "&cCancel"
+  qty-confirm-buy: "&aConfirm purchase"
+  qty-confirm-sell: "&aConfirm sale"
+  qty-quantity: "Quantity"
+  qty-total: "Total"
+  qty-each: "Price each"
+  qty-cost: "Cost"
+  qty-you-get: "You get"
+
+# ------------------------------------------------------------
+#  الشوب العادي (نفس أسعار ZShop الأصلية). الخصم يتطبق عليها حسب الرتبة
+# ------------------------------------------------------------
+regular-items:
+  gear:
+    title: "Gear Shop"
+    icon: END_CRYSTAL
+    items:
+      - {material: OBSIDIAN, amount: 64, price: 5200}
+      - {material: RESPAWN_ANCHOR, amount: 64, price: 8000}
+      - {material: END_CRYSTAL, amount: 16, price: 3500}
+      - {material: TOTEM_OF_UNDYING, price: 4000}
+      - {material: ENDER_PEARL, amount: 16, price: 2000, sell: 10}
+      - {material: EXPERIENCE_BOTTLE, amount: 64, price: 2500}
+      - {material: SHULKER_BOX, price: 5000}
+      - {material: SHIELD, price: 500}
+      - {material: CROSSBOW, price: 1200}
+      - {material: FIREWORK_ROCKET, amount: 16, price: 500}
+      - {material: ENCHANTING_TABLE, price: 1500}
+      - {material: ENDER_CHEST, price: 1500}
+  brewing:
+    title: "Brewing Shop"
+    icon: BREWING_STAND
+    items:
+      - {material: GHAST_TEAR, amount: 16, price: 2000}
+      - {material: NETHER_WART, amount: 16, price: 1500}
+      - {material: FERMENTED_SPIDER_EYE, amount: 16, price: 500}
+      - {material: SPIDER_EYE, amount: 16, price: 450}
+      - {material: MAGMA_CREAM, amount: 16, price: 500}
+      - {material: RABBIT_FOOT, amount: 16, price: 1000}
+      - {material: DRAGON_BREATH, price: 500}
+      - {material: PUFFERFISH, amount: 16, price: 1000}
+      - {material: GLISTERING_MELON_SLICE, amount: 16, price: 1000}
+      - {material: BLAZE_POWDER, price: 2000}
+  food:
+    title: "Food Shop"
+    icon: GOLDEN_APPLE
+    items:
+      - {material: BREAD, amount: 16, price: 350}
+      - {material: COOKED_CHICKEN, amount: 16, price: 500}
+      - {material: COOKED_BEEF, amount: 16, price: 800}
+      - {material: GOLDEN_CARROT, amount: 16, price: 2000}
+      - {material: GOLDEN_APPLE, amount: 16, price: 4000}
+  spawners:
+    title: "Spawners Shop"
+    icon: SPAWNER
+    items:
+      - {spawner: PIG, name: "&ePig Spawner", price: 30000}
+      - {spawner: COW, name: "&eCow Spawner", price: 50000}
+      - {spawner: ZOMBIE, name: "&eZombie Spawner", price: 80000}
+      - {spawner: SKELETON, name: "&eSkeleton Spawner", price: 100000}
+      - {spawner: BLAZE, name: "&eBlaze Spawner", price: 350000}
+      - {spawner: IRON_GOLEM, name: "&eIron Golem Spawner", price: 1250000}
+  farming:
+    title: "Farming Shop"
+    icon: WHEAT
+    items:
+      - {material: WHEAT, price: 50, sell: 3}
+      - {material: CACTUS, price: 30, sell: 3}
+      - {material: MELON_SLICE, price: 10, sell: 1}
+      - {material: SUGAR_CANE, price: 60, sell: 30}
+      - {material: BEETROOT, price: 20, sell: 3}
+      - {material: GLOW_BERRIES, price: 20, sell: 2}
+      - {material: POTATO, price: 20, sell: 8}
+      - {material: CARROT, price: 10, sell: 5}
+      - {material: PUMPKIN, price: 50, sell: 5}
+      - {material: BAMBOO, price: 30, sell: 8}
+      - {material: SWEET_BERRIES, price: 180, sell: 8}
+      - {material: TROPICAL_FISH, sell: 8}
+      - {material: KELP, sell: 2}
+      - {material: GOLD_NUGGET, sell: 1}
+      - {material: PUMPKIN_SEEDS, price: 30, sell: 2}
+      - {material: MELON_SEEDS, price: 30, sell: 2}
+      - {material: WHEAT_SEEDS, price: 30, sell: 2}
+      - {material: BEETROOT_SEEDS, price: 30, sell: 2}
+      - {material: COCOA_BEANS, price: 30, sell: 2}
+  mobdrops:
+    title: "Mob Drops Shop"
+    icon: BONE
+    items:
+      - {material: BONE, sell: 1}
+      - {material: ARROW, price: 25, sell: 1}
+      - {material: ROTTEN_FLESH, sell: 1}
+      - {material: SPIDER_EYE, sell: 1}
+      - {material: STRING, sell: 1}
+      - {material: GUNPOWDER, price: 4, sell: 2}
+      - {material: SUGAR, sell: 6}
+      - {material: SLIME_BALL, price: 20, sell: 1}
+      - {material: BLAZE_ROD, price: 20, sell: 3}
+      - {material: MAGMA_CREAM, price: 20, sell: 3}
+      - {material: POPPY, sell: 1}
+      - {material: GHAST_TEAR, price: 20, sell: 8}
+      - {material: PHANTOM_MEMBRANE, price: 200, sell: 8}
+      - {material: GLOW_INK_SAC, price: 20, sell: 2}
+      - {material: BEEF, sell: 1}
+      - {material: PORKCHOP, sell: 1}
+      - {material: LEATHER, price: 3, sell: 1}
+      - {material: BLACK_DYE, price: 25, sell: 1}
+  ores:
+    title: "Ores Shop"
+    icon: DIAMOND
+    items:
+      - {material: LAPIS_LAZULI, sell: 2}
+      - {material: REDSTONE, sell: 3}
+      - {material: IRON_INGOT, sell: 4}
+      - {material: GOLD_INGOT, sell: 3.5}
+      - {material: DIAMOND, sell: 35}
+      - {material: EMERALD, sell: 30}
+      - {material: NETHERITE_INGOT, sell: 250}
+      - {material: COPPER_INGOT, sell: 3}
+      - {material: COAL, sell: 3}
+      - {material: QUARTZ, sell: 0.5}
+      - {material: AMETHYST_SHARD, sell: 1}
+
+# ------------------------------------------------------------
+#  الشوبات
+# ------------------------------------------------------------
+shops:
+  plus:
+    title: "Plus Shop"
+    permission: "rankshop.plus"
+    discount-percent: 20
+    sell-bonus-percent: 0
+    include-regular: true
+    exclusive:
+      title: "&bPlus Items"
+      icon: NETHER_STAR
+      quantity-gui: false
+      items:
+        - {material: ANVIL, price: 1500}
+        - {material: NAME_TAG, price: 800}
+        - {material: SADDLE, price: 1000}
+        - {material: GOLDEN_APPLE, amount: 16, price: 3000}
+        - {material: EXPERIENCE_BOTTLE, amount: 64, price: 2000}
+        - {material: ENDER_PEARL, amount: 16, price: 1500}
+        - {material: BEACON, price: 25000}
+        - {material: ENCHANTED_BOOK, name: "&bEfficiency IV", enchants: {EFFICIENCY: 4}, price: 6000}
+        - {material: ENCHANTED_BOOK, name: "&bUnbreaking III", enchants: {UNBREAKING: 3}, price: 4000}
+        - {material: ENCHANTED_BOOK, name: "&bFortune III", enchants: {FORTUNE: 3}, price: 8000}
+        - {material: ENCHANTED_BOOK, name: "&bLooting III", enchants: {LOOTING: 3}, price: 8000}
+        - {material: ENCHANTED_BOOK, name: "&bProtection III", enchants: {PROTECTION: 3}, price: 6000}
+        - {material: ENCHANTED_BOOK, name: "&bSharpness III", enchants: {SHARPNESS: 3}, price: 6000}
+        - {material: DIAMOND_PICKAXE, enchants: {EFFICIENCY: 4, UNBREAKING: 3}, price: 9000}
+        - {material: DIAMOND_SWORD, enchants: {SHARPNESS: 3, UNBREAKING: 2}, price: 7000}
+        - {material: DIAMOND_HELMET, enchants: {PROTECTION: 3, UNBREAKING: 2}, price: 7000}
+        - {material: DIAMOND_CHESTPLATE, enchants: {PROTECTION: 3, UNBREAKING: 2}, price: 10000}
+        - {material: DIAMOND_LEGGINGS, enchants: {PROTECTION: 3, UNBREAKING: 2}, price: 9000}
+        - {material: DIAMOND_BOOTS, enchants: {PROTECTION: 3, UNBREAKING: 2}, price: 6000}
+        # مثال: مفتاح كريت (عدّل الأمر حسب بلوقن الكريتس عندك)
+        # - {material: TRIPWIRE_HOOK, name: "&6Common Crate Key", price: 5000, give-item: false, commands: ["crate give {player} common 1"]}
+
+  premium:
+    title: "Premium Shop"
+    permission: "rankshop.premium"
+    discount-percent: 35
+    sell-bonus-percent: 0
+    include-regular: true
+    exclusive:
+      title: "&dPremium Items"
+      icon: NETHERITE_INGOT
+      quantity-gui: false
+      items:
+        - {material: NETHERITE_INGOT, price: 8000}
+        - {material: ELYTRA, price: 60000}
+        - {material: TRIDENT, price: 25000}
+        - {material: ENCHANTED_GOLDEN_APPLE, price: 15000}
+        - {material: TOTEM_OF_UNDYING, amount: 16, price: 48000}
+        - {material: SHULKER_BOX, price: 3500}
+        - {material: END_CRYSTAL, amount: 64, price: 12000}
+        - {material: RESPAWN_ANCHOR, amount: 64, price: 7000}
+        - {material: ENCHANTED_BOOK, name: "&dMending", enchants: {MENDING: 1}, price: 30000}
+        - {material: ENCHANTED_BOOK, name: "&dProtection IV", enchants: {PROTECTION: 4}, price: 20000}
+        - {material: ENCHANTED_BOOK, name: "&dSharpness V", enchants: {SHARPNESS: 5}, price: 25000}
+        - {material: ENCHANTED_BOOK, name: "&dEfficiency V", enchants: {EFFICIENCY: 5}, price: 20000}
+        - {material: ENCHANTED_BOOK, name: "&dFeather Falling IV", enchants: {FEATHER_FALLING: 4}, price: 8000}
+        - {material: NETHERITE_SWORD, enchants: {SHARPNESS: 5, UNBREAKING: 3, MENDING: 1, LOOTING: 3}, price: 80000}
+        - {material: NETHERITE_PICKAXE, enchants: {EFFICIENCY: 5, UNBREAKING: 3, MENDING: 1, FORTUNE: 3}, price: 80000}
+        - {material: NETHERITE_HELMET, enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}, price: 60000}
+        - {material: NETHERITE_CHESTPLATE, enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}, price: 80000}
+        - {material: NETHERITE_LEGGINGS, enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}, price: 70000}
+        - {material: NETHERITE_BOOTS, enchants: {PROTECTION: 4, UNBREAKING: 3, MENDING: 1}, price: 55000}
+        # مثال: سبونر مميز (يشتغل مع بلوقن Flaronmc Spawner للأنواع الستة)
+        # - {spawner: ZOMBIE, name: "&eZombie Spawner", price: 55000}
